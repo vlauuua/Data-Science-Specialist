@@ -3,6 +3,7 @@ import pandas as pd
 import streamlit as st
 import plotly.express as px
 from sqlalchemy import create_engine
+from pathlib import Path
 
 st.set_page_config(
     page_title="Sambal Joelid Analytics",
@@ -23,9 +24,12 @@ BRANCHES = [
 ]
 
 # ================= LOAD CSV =================
+BASE_DIR = Path(__file__).resolve().parent
+
 @st.cache_data(ttl=120)
 def load_csv():
-    df = pd.read_csv("data/master_cervino_long.csv")
+    csv_path = BASE_DIR / "data" / "master_cervino_long.csv"
+    df = pd.read_csv(csv_path)
 
     df = df[df["is_synthetic"] == 0].copy()
     df["tanggal"] = pd.to_datetime(df["date"])
